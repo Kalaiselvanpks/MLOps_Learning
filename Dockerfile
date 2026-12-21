@@ -1,7 +1,7 @@
 FROM python:3.11
 WORKDIR /app
-COPY requirements.txt .
-RUN pip install -r requirements.txt
+COPY src/equirements.txt .
+RUN pip install -r src/requirements.txt
 COPY . . 
 EXPOSE 8000
-CMD [ "uvicorn", data_cleaning.py]
+CMD [ "uvicorn", src/data_cleaning.py]
