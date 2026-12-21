@@ -1,0 +1,41 @@
+
+name: Python CI Pipeline
+
+# Trigger pipeline on push and pull request
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  test:
+    name: Run Python Test
+    runs-on: ubuntu-latest
+
+    steps:
+      # Step 1: Checkout source code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Setup Python
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      # Step 3: Check Python version
+      - name: Check Python Version
+        run: python --version
+
+      # Step 4: Execute Python application
+      - name: Run Python Application
+        run: python app.py
+
+      # Step 5: Print success message
+      - name: Pipeline Completed
+        run: echo "GitHub Actions CI Pipeline Successful!"
+
